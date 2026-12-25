@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오틸리의 작업실 | 원페이지 홈페이지 · 블로그 원고 · 명함</title>
+<meta name="description" content="1인 소상공인을 위한 깔끔하고 빠른 1:1 제작. 원페이지 홈페이지, 블로그 원고 대행, 명함·로고 디자인. 카톡 간편 문의·크몽 안전 결제·7일 무료 수정.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오틸리의 작업실">
+<meta property="og:title" content="오틸리의 작업실">
+<meta property="og:description" content="원페이지 홈페이지 · 블로그 원고 · 명함 | 카톡 간편 문의 · 크몽 안전 결제 · 7일 무료 수정">
+<meta property="og:url" content="https://newtropia-design.github.io/ottilie-works/">
+<meta property="og:image" content="https://newtropia-design.github.io/ottilie-works/assets/og_preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="오틸리의 작업실">
+<meta name="twitter:description" content="원페이지 홈페이지 · 블로그 원고 · 명함 | 1인 소상공인 1:1 맞춤 제작">
+<meta name="twitter:image" content="https://newtropia-design.github.io/ottilie-works/assets/og_preview.jpg">
+<meta name="theme-color" content="#0D1B2A">
+<link rel="icon" type="image/jpeg" href="assets/ottilie_profile.jpg">
+<style>
+/*
+  Three possible physical forms for Ottilie Works:
+  1. A dark architectural drafting table (charcoal slate, brass ruler lines)
+  2. A warm ivory business-card sample book with deep-navy ink stamping (cotton paper, crisp navy)
+  3. A glossy neon shopfront signboard (electric blue, acrylic glare)
+
+  Chosen: #2 — a warm ivory business-card sample book pressed with deep-navy ink.
+  Why: It matches the studio's real product (printed business cards, clear one-page sites, calm editorial writing)
+  and follows the studio's chosen "따뜻한 오프화이트 + 딥 네이비 (Designjoy처럼 깔끔)" direction:
+  minimal copy, generous breathing room, tactile cards, and very few buttons.
+  Ground: #F6F3EC (cotton off-white). Ink & primary surface: #0D1B2A (deep navy).
+*/
+
+:root {
+  --bg: #F6F3EC;
+  --surface: #FFFFFF;
+  --surface-soft: #EDE8DD;
+  --navy: #0D1B2A;
+  --navy-soft: #1B2E43;
+  --ink: #0D1B2A;
+  --muted: #4E5B68;
+  --line: rgba(13, 27, 42, 0.12);
+  --shadow: 0 18px 40px -24px rgba(13, 27, 42, 0.24);
+  --radius-lg: 24px;
+  --radius-md: 18px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0D1724;
+    --surface: #142234;
+    --surface-soft: #1A2C42;
+    --navy: #F3EFE6;
+    --navy-soft: #E5DEC9;
+    --ink: #F3EFE6;
+    --muted: #B6C2CE;
+    --line: rgba(243, 239, 230, 0.14);
+    --shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.55);
+  }
+}
+
+* { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px calc(56px + env(safe-area-inset-bottom));
+}
+
+/* Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s ease;
+}
+.topbar.scrolled {
+  border-bottom-color: var(--line);
+}
+.topbar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  min-height: 44px;
+}
+.brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 1px solid var(--line);
+}
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--bg);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  transition: transform .12s ease, opacity .15s ease;
+}
+.nav-cta:active { transform: scale(0.96); opacity: 0.9; }
+
+/* Hero */
+.hero {
+  padding: 44px 0 36px;
+  display: grid;
+  gap: 28px;
+}
+.hero h1 {
+  margin: 0;
+  font-size: clamp(36px, 9.2vw, 62px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  word-break: keep-all;
+}
+.hero-sub {
+  margin: 16px 0 0;
+  font-size: clamp(16px, 4.2vw, 19px);
+  color: var(--muted);
+  word-break: keep-all;
+}
+.hero-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--bg);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  transition: transform .12s ease, opacity .15s ease;
+}
+.btn-primary:active { transform: scale(0.97); opacity: 0.92; }
+
+.link-quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  border-bottom: 1.5px solid var(--line);
+  transition: opacity .15s ease;
+}
+.link-quiet:active { opacity: 0.65; }
+
+/* Signature Card (Designjoy nod) */
+.feature-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #0D1B2A;
+  color: #F6F3EC;
+  box-shadow: var(--shadow);
+  aspect-ratio: 4 / 3;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  text-align: left;
+  transition: transform .16s ease;
+}
+.feature-card:active { transform: scale(0.985); }
+.feature-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.feature-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 40px 22px 20px;
+  background: linear-gradient(to top, rgba(13, 27, 42, 0.88), rgba(13, 27, 42, 0));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+.feature-caption strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.feature-caption span {
+  display: block;
+  font-size: 13px;
+  color: rgba(246, 243, 236, 0.82);
+  margin-top: 2px;
+}
+
+/* Sections */
+section {
+  padding: 48px 0 0;
+  min-width: 0;
+}
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.sec-head h2 {
+  margin: 0;
+  font-size: clamp(22px, 5.6vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.sec-head p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Service Rows */
+.service-list {
+  display: grid;
+  gap: 12px;
+}
+.service-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  text-decoration: none;
+  color: var(--ink);
+  min-height: 76px;
+  transition: transform .12s ease, border-color .15s ease;
+}
+.service-row:active {
+  transform: scale(0.985);
+  border-color: var(--navy);
+}
+.service-info {
+  min-width: 0;
+}
+.service-title {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.service-desc {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 3px;
+  word-break: keep-all;
+}
+.service-price {
+  flex-shrink: 0;
+  text-align: right;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.service-price small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Work Showcase Grid */
+.work-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.shot {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  width: 100%;
+  transition: transform .12s ease, border-color .15s ease;
+}
+.shot:active {
+  transform: scale(0.985);
+  border-color: var(--navy);
+}
+.shot img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  background: var(--surface-soft);
+}
+.shot-cap {
+  padding: 12px 14px 14px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.shot-cap strong {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.shot-cap span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.shot-sub {
+  padding: 0 14px 14px;
+  margin-top: -10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Process 3 Steps */
+.steps {
+  display: grid;
+  gap: 12px;
+}
+.step {
+  background: var(--surface-soft);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.step-num {
+  flex-shrink: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--muted);
+  padding-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.step strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.step p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+/* Closing CTA Block */
+.cta-box {
+  margin-top: 48px;
+  background: #0D1B2A;
+  color: #F6F3EC;
+  border-radius: var(--radius-lg);
+  padding: 36px 26px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+@media (prefers-color-scheme: dark) {
+  .cta-box {
+    background: #1A2C42;
+    border: 1px solid rgba(243, 239, 230, 0.14);
+  }
+}
+.cta-box h2 {
+  margin: 0;
+  font-size: clamp(24px, 6.2vw, 34px);
+  line-height: 1.24;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  word-break: keep-all;
+}
+.cta-box p {
+  margin: 12px 0 24px;
+  font-size: 15px;
+  color: rgba(246, 243, 236, 0.8);
+}
+.btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 30px;
+  border-radius: 999px;
+  background: #F6F3EC;
+  color: #0D1B2A;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 16px;
+  transition: transform .12s ease, opacity .15s ease;
+}
+.btn-light:active { transform: scale(0.97); opacity: 0.9; }
+
+.channels {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+}
+.channels a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: rgba(246, 243, 236, 0.86);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+.channels a:active { opacity: 0.6; }
+
+footer {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Lightbox Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(13, 27, 42, 0.92);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal.open { display: flex; }
+.modal img {
+  max-width: 100%;
+  max-height: 76vh;
+  border-radius: 14px;
+  object-fit: contain;
+  display: block;
+}
+.modal-cap {
+  margin-top: 14px;
+  color: #F6F3EC;
+  font-size: 14px;
+  text-align: center;
+}
+.modal-close {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  right: 18px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(13, 27, 42, 0.6);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 0 16px;
+  cursor: pointer;
+}
+
+/* Wide desktop / tablet layout */
+@media (min-width: 760px) {
+  .hero {
+    padding: 72px 0 44px;
+    grid-template-columns: 1.08fr 0.92fr;
+    align-items: center;
+    gap: 40px;
+  }
+  .service-list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .work-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .cta-box {
+    padding: 52px 40px;
+  }
+}
+@media (min-width: 520px) and (max-width: 759px) {
+  .work-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <img src="assets/ottilie_profile.jpg" alt="오틸리의 작업실">
+      <span>오틸리의 작업실</span>
+    </a>
+    <a class="nav-cta" href="#contact">문의하기</a>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <div class="hero">
+    <div>
+      <h1>내용만 주세요.<br>나머지는 다 만듭니다.</h1>
+      <p class="hero-sub">소상공인 원페이지 · 블로그 원고 · 명함·로고 디자인</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://open.kakao.com/o/sHJCp12i" target="_blank" rel="noopener">카톡으로 간편 문의</a>
+        <a class="link-quiet" href="#work">작업 사례 보기</a>
+      </div>
+    </div>
+
+    <button class="feature-card" type="button" data-img="assets/sample_popup.jpg" data-cap="공방 온흙 · 겨울 팝업 사전예약 원페이지 (제작 샘플)">
+      <img src="assets/sample_popup.jpg" alt="공방 온흙 겨울 팝업 원페이지 샘플">
+      <div class="feature-caption">
+        <div>
+          <strong>공방 온흙 · 팝업 원페이지</strong>
+          <span>사전예약 · 타임테이블 한 장 완성</span>
+        </div>
+        <span>확대</span>
+      </div>
+    </button>
+  </div>
+
+  <section id="services">
+    <div class="sec-head">
+      <h2>서비스</h2>
+      <p>바로 주문은 카드 클릭(크몽) · 먼저 물어보실 분은 카톡 문의</p>
+    </div>
+
+    <div class="service-list">
+      <a class="service-row" href="https://kmong.com/gig/945249" target="_blank" rel="noopener">
+        <div class="service-info">
+          <span class="service-title">원페이지 홈페이지</span>
+          <span class="service-desc">모바일 맞춤 · 월 서버비 0원</span>
+        </div>
+        <div class="service-price">59,000원~<small>오픈 특가</small></div>
+      </a>
+
+      <a class="service-row" href="https://kmong.com/gig/940019" target="_blank" rel="noopener">
+        <div class="service-info">
+          <span class="service-title">블로그 원고 대행</span>
+          <span class="service-desc">세 줄 메모면 발행본 완성</span>
+        </div>
+        <div class="service-price">15,000원~<small>오픈 특가</small></div>
+      </a>
+
+      <a class="service-row" href="https://kmong.com/gig/977603" target="_blank" rel="noopener">
+        <div class="service-info">
+          <span class="service-title">명함 · 로고 디자인</span>
+          <span class="service-desc">인쇄용 92×52mm PDF 납품</span>
+        </div>
+        <div class="service-price">19,000원~<small>오픈 특가</small></div>
+      </a>
+
+      <a class="service-row" href="https://kmong.com/gig/961893" target="_blank" rel="noopener">
+        <div class="service-info">
+          <span class="service-title">AI 프롬프트 전자책</span>
+          <span class="service-desc">소상공인 블로그 홍보 100선</span>
+        </div>
+        <div class="service-price">12,000원~<small>오픈 특가</small></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="sec-head">
+      <h2>작업 사례 · 샘플</h2>
+      <p>눌러서 크게 보기</p>
+    </div>
+
+    <div class="work-grid">
+      <button class="shot" type="button" data-img="assets/sample_popup.jpg" data-cap="공방 온흙 · 성수 겨울 도자기 팝업 사전예약 원페이지 (가상 샘플)">
+        <img src="assets/sample_popup.jpg" alt="공방 온흙 팝업 원페이지">
+        <div class="shot-cap"><strong>공방 온흙</strong><span>가상 샘플</span></div>
+        <div class="shot-sub">팝업 사전예약 원페이지</div>
+      </button>
+
+      <button class="shot" type="button" data-img="assets/work_wns_front.jpg" data-cap="WNS · 정보통신 공사업 로고 및 반누보 250g 200매 실물 명함 (실제 제작)">
+        <img src="assets/work_wns_front.jpg" alt="WNS 실물 명함">
+        <div class="shot-cap"><strong>WNS 명함</strong><span>실제 제작</span></div>
+        <div class="shot-sub">로고 시안 · 반누보 200매</div>
+      </button>
+
+      <button class="shot" type="button" data-img="assets/sample_cafe.jpg" data-cap="온기 로스터리 · 동네 카페 원페이지 (가상 샘플)">
+        <img src="assets/sample_cafe.jpg" alt="온기 로스터리 카페 원페이지">
+        <div class="shot-cap"><strong>온기 로스터리</strong><span>가상 샘플</span></div>
+        <div class="shot-sub">동네 카페 원페이지</div>
+      </button>
+
+      <button class="shot" type="button" data-img="assets/sample_salon.jpg" data-cap="결 헤어 스튜디오 · 예약형 원페이지 (가상 샘플)">
+        <img src="assets/sample_salon.jpg" alt="결 헤어 스튜디오 원페이지">
+        <div class="shot-cap"><strong>결 헤어</strong><span>가상 샘플</span></div>
+        <div class="shot-sub">미용실 예약형 원페이지</div>
+      </button>
+
+      <button class="shot" type="button" data-img="assets/sample_global.jpg" data-cap="Nori & Bloom · 영문 플라워 아틀리에 원페이지 (글로벌 샘플)">
+        <img src="assets/sample_global.jpg" alt="Nori and Bloom 영문 원페이지">
+        <div class="shot-cap"><strong>Nori &amp; Bloom</strong><span>영문 샘플</span></div>
+        <div class="shot-sub">해외용 브랜드 원페이지</div>
+      </button>
+
+      <button class="shot" type="button" data-img="assets/sample_cardkit.jpg" data-cap="한빛네트워크 · 로고 키트 및 명함 앞뒷면 PDF (가상 샘플)">
+        <img src="assets/sample_cardkit.jpg" alt="한빛네트워크 로고 명함 키트">
+        <div class="shot-cap"><strong>한빛네트워크</strong><span>가상 샘플</span></div>
+        <div class="shot-sub">로고 3종 · 인쇄용 명함</div>
+      </button>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="sec-head">
+      <h2>진행 순서</h2>
+      <p>복잡한 준비 없음</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <div>
+          <strong>내용 전달</strong>
+          <p>사진과 메모 세 줄이면 시작할 수 있어요.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <div>
+          <strong>1:1 시안 확인</strong>
+          <p>외주 없이 직접 다듬어 딱 맞게 맞춰요.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <div>
+          <strong>바로 사용</strong>
+          <p>인쇄 파일과 공개 주소까지 정리해 드려요. 납품 후 7일간 단순 오타·링크 오류는 무료로 고쳐 드립니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-box" id="contact">
+    <h2>가게의 첫인상,<br>가볍게 시작해 보세요.</h2>
+    <p>회원가입 없이 카톡 한 줄이면 돼요. 안전 결제가 필요하시면 크몽으로도 진행해요. 오타·링크 오류는 7일 무료 수정, 내용·구조 변경은 별도 견적입니다.</p>
+    <a class="btn-light" href="https://open.kakao.com/o/sHJCp12i" target="_blank" rel="noopener">카톡으로 바로 상담하기</a>
+
+    <div class="channels">
+      <a href="https://kmong.com/@%EC%98%A4%ED%8B%B8%EB%A6%AC" target="_blank" rel="noopener">크몽 안전 결제</a>
+      <a href="https://m.blog.naver.com/ingan_ksh" target="_blank" rel="noopener">네이버 블로그</a>
+      <a href="https://www.instagram.com/ottilie.works" target="_blank" rel="noopener">인스타그램</a>
+      <a href="https://www.threads.com/@ottilie.works" target="_blank" rel="noopener">Threads</a>
+      <a href="https://www.youtube.com/@ottilie_works" target="_blank" rel="noopener">유튜브</a>
+    </div>
+  </div>
+
+  <footer>© 오틸리의 작업실 · Ottilie Works</footer>
+
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="이미지 확대 보기">
+  <button class="modal-close" type="button" id="modalClose">닫기</button>
+  <img id="modalImg" src="" alt="">
+  <div class="modal-cap" id="modalCap"></div>
+</div>
+
+<script>
+  const topbar = document.getElementById('topbar');
+  window.addEventListener('scroll', () => {
+    topbar.classList.toggle('scrolled', window.scrollY > 12);
+  }, { passive: true });
+
+  const modal = document.getElementById('modal');
+  const modalImg = document.getElementById('modalImg');
+  const modalCap = document.getElementById('modalCap');
+  const modalClose = document.getElementById('modalClose');
+
+  function openModal(src, cap) {
+    modalImg.src = src;
+    modalImg.alt = cap || '';
+    modalCap.textContent = cap || '';
+    modal.classList.add('open');
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+  }
+
+  document.querySelectorAll('[data-img]').forEach((el) => {
+    el.addEventListener('click', () => openModal(el.dataset.img, el.dataset.cap));
+  });
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+</body>
+</html>
