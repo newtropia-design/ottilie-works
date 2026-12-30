@@ -386,6 +386,15 @@ section {
   color: var(--muted);
 }
 
+.shot img.real { object-position: center 47%; }
+.shot-cap .badge {
+  background: #855A0A;
+  color: #FFFFFF;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
 /* Process 3 Steps */
 .steps {
   display: grid;
@@ -656,20 +665,20 @@ footer {
   <section id="work">
     <div class="sec-head">
       <h2>이렇게 만듭니다</h2>
-      <p>사진을 누르면 크게 보입니다</p>
+      <p>실제 제작과 예시를 나누어 적었습니다</p>
     </div>
 
     <div class="work-grid">
+      <button class="shot" type="button" data-img="assets/work_wns_front.jpg" data-cap="WNS · 정보통신 공사 업체 로고와 명함 200장 (실제 제작)">
+        <img class="real" src="assets/work_wns_front.jpg" alt="WNS 실물 명함">
+        <div class="shot-cap"><strong>WNS 명함</strong><span class="badge">실제 제작</span></div>
+        <div class="shot-sub">정보통신 공사 업체 로고와 명함 200장</div>
+      </button>
+
       <button class="shot" type="button" data-img="assets/sample_popup.jpg" data-cap="공방 온흙 · 도자기 공방 행사 홈페이지 (보여드리려고 만든 예시)">
         <img src="assets/sample_popup.jpg" alt="공방 온흙 행사 홈페이지">
         <div class="shot-cap"><strong>공방 온흙</strong><span>예시</span></div>
         <div class="shot-sub">행사 예약을 받는 홈페이지</div>
-      </button>
-
-      <button class="shot" type="button" data-img="assets/work_wns_front.jpg" data-cap="WNS · 정보통신 공사 업체 로고와 명함 200장 (실제 제작)">
-        <img src="assets/work_wns_front.jpg" alt="WNS 실물 명함">
-        <div class="shot-cap"><strong>WNS 명함</strong><span>실제 제작</span></div>
-        <div class="shot-sub">로고와 명함 200장</div>
       </button>
 
       <button class="shot" type="button" data-img="assets/sample_cafe.jpg" data-cap="온기 로스터리 · 동네 카페 홈페이지 (보여드리려고 만든 예시)">
